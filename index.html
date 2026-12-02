@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZERONE — EGYPES | Energy Exhibition Concepts</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html,body{height:100%;background:#02040a;font-family:Arial,Helvetica,sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(1200px 600px at 50% 40%,#0a1633 0%,#02040a 60%)}
+#deck{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;max-height:100vh;box-shadow:0 20px 80px rgba(0,0,0,.7)}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .35s ease}
+.slide.active{opacity:1;pointer-events:auto}
+.slide .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.slide video.vid{position:absolute;object-fit:cover;background:#000;border-radius:2px;cursor:pointer}
+#bar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;display:flex;align-items:center;gap:8px;background:rgba(5,12,28,.82);border:1px solid rgba(90,160,255,.35);border-radius:999px;padding:6px 10px;z-index:50;backdrop-filter:blur(8px);opacity:.25;transition:opacity .25s}
+#bar:hover{opacity:1}
+#bar button{background:transparent;border:0;color:#cfe6ff;font-size:17px;cursor:pointer;padding:6px 10px;border-radius:999px;line-height:1}
+#bar button:hover{background:rgba(90,160,255,.2)}
+#count{color:#9fc6ff;font-size:13px;min-width:58px;text-align:center;letter-spacing:1px}
+.navzone{position:fixed;top:0;bottom:0;width:12vw;z-index:40;cursor:pointer}
+#prevZone{left:0}#nextZone{right:0}
+#hint{position:fixed;top:12px;left:50%;transform:translateX(-50%);color:#8fb8ef;font-size:12px;letter-spacing:2px;background:rgba(5,12,28,.6);padding:6px 14px;border-radius:999px;z-index:50;transition:opacity 1s;pointer-events:none}
+#thumbs{position:fixed;inset:0;background:rgba(2,4,10,.96);z-index:60;display:none;overflow:auto;padding:28px}
+#thumbs.open{display:block}
+#thumbs .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;max-width:1400px;margin:0 auto}
+#thumbs figure{cursor:pointer;border:2px solid transparent;border-radius:8px;overflow:hidden}
+#thumbs figure:hover{border-color:#3f8cff}
+#thumbs img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+#thumbs figcaption{color:#9fc6ff;font-size:12px;padding:6px 8px;background:#071228}
+#closeThumbs{position:fixed;top:16px;right:22px;color:#fff;background:#12325f;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;z-index:61}
+@media(max-width:640px){#bar{opacity:.9}.navzone{width:18vw}}
+</style></head><body>
+<div id="stage"><div id="deck">
+<section class="slide" data-n="1"><img class="bg" src="slides/slide-01.jpg" alt="Slide 1"></section>
+<section class="slide" data-n="2"><img class="bg" src="slides/slide-02.jpg" alt="Slide 2"><video class="vid" style="left:24.456%;top:29.843%;width:51.089%;height:51.249%" data-src="media/media1.mp4" poster="posters/image4.jpg" controls playsinline preload="none"></video></section>
+<section class="slide" data-n="3"><img class="bg" src="slides/slide-03.jpg" alt="Slide 3"><video class="vid" style="left:24.558%;top:29.815%;width:50.884%;height:51.204%" data-src="media/media2.mp4" poster="posters/image6.jpg" controls playsinline preload="none"></video></section>
+<section class="slide" data-n="4"><img class="bg" src="slides/slide-04.jpg" alt="Slide 4"><video class="vid" style="left:18.847%;top:29.815%;width:62.307%;height:51.204%" data-src="media/media3.mp4" poster="posters/image7.jpg" controls playsinline preload="none"></video></section>
+<section class="slide" data-n="5"><img class="bg" src="slides/slide-05.jpg" alt="Slide 5"><video class="vid" style="left:24.674%;top:29.815%;width:50.652%;height:51.204%" data-src="media/media4.mp4" poster="posters/image8.jpg" controls playsinline preload="none"></video></section>
+<section class="slide" data-n="6"><img class="bg" src="slides/slide-06.jpg" alt="Slide 6"><video class="vid" style="left:24.558%;top:29.815%;width:50.884%;height:51.204%" data-src="media/media5.mp4" poster="posters/image9.jpg" controls playsinline preload="none"></video></section>
+<section class="slide" data-n="7"><img class="bg" src="slides/slide-07.jpg" alt="Slide 7"><video class="vid" style="left:39.199%;top:29.815%;width:21.602%;height:51.204%" data-src="media/media6.mp4" poster="posters/image10.png" controls playsinline preload="none"></video></section>
+<section class="slide" data-n="8"><img class="bg" src="slides/slide-08.jpg" alt="Slide 8"><video class="vid" style="left:41.848%;top:29.815%;width:16.303%;height:51.204%" data-src="media/media7.mp4" poster="posters/image11.png" controls playsinline preload="none"></video></section>
+<section class="slide" data-n="9"><img class="bg" src="slides/slide-09.jpg" alt="Slide 9"><video class="vid" style="left:23.635%;top:29.815%;width:16.001%;height:51.204%" data-src="media/media8.mp4" poster="posters/image12.jpg" controls playsinline preload="none"></video><video class="vid" style="left:41.823%;top:29.815%;width:16.197%;height:51.204%" data-src="media/media9.mp4" poster="posters/image13.jpg" controls playsinline preload="none"></video><video class="vid" style="left:60.208%;top:29.815%;width:16.157%;height:51.204%" data-src="media/media10.mp4" poster="posters/image14.jpg" controls playsinline preload="none"></video></section>
+<section class="slide" data-n="10"><img class="bg" src="slides/slide-10.jpg" alt="Slide 10"></section>
+<section class="slide" data-n="11"><img class="bg" src="slides/slide-11.jpg" alt="Slide 11"><video class="vid" style="left:24.398%;top:29.815%;width:51.204%;height:51.204%" data-src="media/media11.mp4" poster="posters/image17.jpg" controls playsinline preload="none"></video></section>
+<section class="slide" data-n="12"><img class="bg" src="slides/slide-12.jpg" alt="Slide 12"><video class="vid" style="left:41.969%;top:29.815%;width:16.063%;height:51.204%" data-src="media/media12.mp4" poster="posters/image18.jpg" controls playsinline preload="none"></video></section>
+<section class="slide" data-n="13"><img class="bg" src="slides/slide-13.jpg" alt="Slide 13"><video class="vid" style="left:24.558%;top:29.815%;width:50.884%;height:51.204%" data-src="media/media13.mp4" poster="posters/image19.jpg" controls playsinline preload="none"></video></section>
+<section class="slide" data-n="14"><img class="bg" src="slides/slide-14.jpg" alt="Slide 14"><video class="vid" style="left:24.393%;top:29.815%;width:51.214%;height:51.204%" data-src="media/media14.mp4" poster="posters/image20.jpg" controls playsinline preload="none"></video></section>
+<section class="slide" data-n="15"><img class="bg" src="slides/slide-15.jpg" alt="Slide 15"><video class="vid" style="left:41.906%;top:29.815%;width:16.189%;height:51.204%" data-src="media/media15.mp4" poster="posters/image21.jpg" controls playsinline preload="none"></video></section>
+<section class="slide" data-n="16"><img class="bg" src="slides/slide-16.jpg" alt="Slide 16"><video class="vid" style="left:39.199%;top:29.815%;width:21.602%;height:51.204%" data-src="media/media16.mp4" poster="posters/image22.jpg" controls playsinline preload="none"></video></section>
+<section class="slide" data-n="17"><img class="bg" src="slides/slide-17.jpg" alt="Slide 17"><video class="vid" style="left:39.199%;top:29.815%;width:21.602%;height:51.204%" data-src="media/media17.mp4" poster="posters/image23.jpg" controls playsinline preload="none"></video></section>
+<section class="slide" data-n="18"><img class="bg" src="slides/slide-18.jpg" alt="Slide 18"></section>
+<section class="slide" data-n="19"><img class="bg" src="slides/slide-19.jpg" alt="Slide 19"><video class="vid" style="left:11.458%;top:38.482%;width:33.798%;height:33.869%" data-src="media/media18.mp4" poster="posters/image25.jpg" controls playsinline preload="none"></video><video class="vid" style="left:77.828%;top:38.482%;width:10.714%;height:33.869%" data-src="media/media19.mp4" poster="posters/image26.jpg" controls playsinline preload="none"></video><video class="vid" style="left:47.444%;top:38.482%;width:28.196%;height:33.869%" data-src="media/media20.mp4" poster="posters/image27.jpg" controls playsinline preload="none"></video></section>
+<section class="slide" data-n="20"><img class="bg" src="slides/slide-20.jpg" alt="Slide 20"><video class="vid" style="left:41.899%;top:29.815%;width:16.201%;height:51.204%" data-src="media/media21.mp4" poster="posters/image28.jpg" controls playsinline preload="none"></video></section>
+<section class="slide" data-n="21"><img class="bg" src="slides/slide-21.jpg" alt="Slide 21"><video class="vid" style="left:41.902%;top:29.815%;width:16.197%;height:51.204%" data-src="media/media22.mp4" poster="posters/image29.jpg" controls playsinline preload="none"></video></section>
+<section class="slide" data-n="22"><img class="bg" src="slides/slide-22.jpg" alt="Slide 22"><video class="vid" style="left:23.529%;top:29.815%;width:16.303%;height:51.204%" data-src="media/media23.mp4" poster="posters/image30.jpg" controls playsinline preload="none"></video><video class="vid" style="left:42.020%;top:29.815%;width:16.063%;height:51.204%" data-src="media/media24.mp4" poster="posters/image31.jpg" controls playsinline preload="none"></video><video class="vid" style="left:60.270%;top:29.815%;width:16.201%;height:51.204%" data-src="media/media25.mp4" poster="posters/image32.jpg" controls playsinline preload="none"></video></section>
+<section class="slide" data-n="23"><img class="bg" src="slides/slide-23.jpg" alt="Slide 23"><video class="vid" style="left:23.941%;top:29.815%;width:52.118%;height:51.204%" data-src="media/media26.mp4" poster="posters/image33.jpg" controls playsinline preload="none"></video></section>
+<section class="slide" data-n="24"><img class="bg" src="slides/slide-24.jpg" alt="Slide 24"><video class="vid" style="left:41.969%;top:29.815%;width:16.063%;height:51.204%" data-src="media/media27.mp4" poster="posters/image34.jpg" controls playsinline preload="none"></video></section>
+<section class="slide" data-n="25"><img class="bg" src="slides/slide-25.jpg" alt="Slide 25"></section>
+<section class="slide" data-n="26"><img class="bg" src="slides/slide-26.jpg" alt="Slide 26"></section>
+<section class="slide" data-n="27"><img class="bg" src="slides/slide-27.jpg" alt="Slide 27"><video class="vid" style="left:24.558%;top:29.815%;width:50.884%;height:51.204%" data-src="media/media28.mp4" poster="posters/image38.jpg" controls playsinline preload="none"></video></section>
+<section class="slide" data-n="28"><img class="bg" src="slides/slide-28.jpg" alt="Slide 28"><video class="vid" style="left:41.848%;top:29.815%;width:16.303%;height:51.204%" data-src="media/media29.mp4" poster="posters/image39.jpg" controls playsinline preload="none"></video></section>
+<section class="slide" data-n="29"><img class="bg" src="slides/slide-29.jpg" alt="Slide 29"></section>
+<section class="slide" data-n="30"><img class="bg" src="slides/slide-30.jpg" alt="Slide 30"></section>
+<section class="slide" data-n="31"><img class="bg" src="slides/slide-31.jpg" alt="Slide 31"><video class="vid" style="left:32.887%;top:29.815%;width:16.197%;height:51.204%" data-src="media/media30.mp4" poster="posters/image42.jpg" controls playsinline preload="none"></video></section>
+<section class="slide" data-n="32"><img class="bg" src="slides/slide-32.jpg" alt="Slide 32"><video class="vid" style="left:24.398%;top:29.815%;width:51.204%;height:51.204%" data-src="media/media31.mp4" poster="posters/image44.jpg" controls playsinline preload="none"></video></section>
+<section class="slide" data-n="33"><img class="bg" src="slides/slide-33.jpg" alt="Slide 33"><video class="vid" style="left:24.398%;top:29.815%;width:51.204%;height:51.204%" data-src="media/media32.mp4" poster="posters/image45.jpg" controls playsinline preload="none"></video></section>
+<section class="slide" data-n="34"><img class="bg" src="slides/slide-34.jpg" alt="Slide 34"></section>
+<section class="slide" data-n="35"><img class="bg" src="slides/slide-35.jpg" alt="Slide 35"></section>
+<section class="slide" data-n="36"><img class="bg" src="slides/slide-36.jpg" alt="Slide 36"></section>
+</div></div>
+<div id="hint">CLICK A VIDEO TO PLAY &nbsp;•&nbsp; ← → TO NAVIGATE</div>
+<div class="navzone" id="prevZone" title="Previous"></div><div class="navzone" id="nextZone" title="Next"></div>
+<div id="bar">
+<button id="thumbsBtn" title="All slides">▦</button>
+<button id="prevBtn" title="Previous">‹</button>
+<span id="count"></span>
+<button id="nextBtn" title="Next">›</button>
+<button id="fsBtn" title="Fullscreen">⛶</button>
+</div>
+<div id="thumbs"><button id="closeThumbs">✕ Close</button><div class="grid" id="thumbGrid"></div></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let cur=0;
+const count=document.getElementById('count');
+const grid=document.getElementById('thumbGrid');
+slides.forEach((s,i)=>{const f=document.createElement('figure');f.innerHTML=`<img loading="lazy" src="slides/slide-${String(i+1).padStart(2,'0')}.jpg"><figcaption>Slide ${i+1}</figcaption>`;f.onclick=()=>{go(i);document.getElementById('thumbs').classList.remove('open')};grid.appendChild(f)});
+function loadVideos(i){[i,i+1].forEach(j=>{if(slides[j])slides[j].querySelectorAll('video').forEach(v=>{if(!v.src&&v.dataset.src){v.src=v.dataset.src;v.preload='metadata'}})})}
+function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,j)=>{s.classList.toggle('active',j===cur);if(j!==cur)s.querySelectorAll('video').forEach(v=>v.pause())});count.textContent=(cur+1)+' / '+slides.length;loadVideos(cur);history.replaceState(null,'','#'+(cur+1))}
+document.getElementById('nextBtn').onclick=()=>go(cur+1);
+document.getElementById('prevBtn').onclick=()=>go(cur-1);
+document.getElementById('nextZone').onclick=()=>go(cur+1);
+document.getElementById('prevZone').onclick=()=>go(cur-1);
+document.getElementById('thumbsBtn').onclick=()=>document.getElementById('thumbs').classList.add('open');
+document.getElementById('closeThumbs').onclick=()=>document.getElementById('thumbs').classList.remove('open');
+document.getElementById('fsBtn').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown')go(cur+1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1);if(e.key==='Home')go(0);if(e.key==='End')go(slides.length-1);if(e.key==='Escape')document.getElementById('thumbs').classList.remove('open')});
+let tx=null;document.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+document.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)go(cur+(d<0?1:-1));tx=null},{passive:true});
+const h=parseInt((location.hash||'').slice(1));go(isNaN(h)?0:h-1);
+setTimeout(()=>document.getElementById('hint').style.opacity=0,4000);
+</script></body></html>
